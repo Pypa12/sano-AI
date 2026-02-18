@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sano AI — Интеллектуальный медицинский ассистент</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+<style>
+  /* =============================================
+     THEME VARIABLES
+  ============================================= */
+  [data-theme="dark"] {
+    --bg-main:        #00100D;
+    --bg-secondary:   rgba(3,34,33,0.5);
+    --bg-card:        rgba(3,34,33,0.55);
+    --bg-input:       rgba(255,255,255,0.06);
+    --border:         rgba(44,195,149,0.15);
+    --border-subtle:  rgba(255,255,255,0.07);
+    --text-primary:   #F1F7F6;
+    --text-muted:     #AAC8C4;
+    --text-dim:       #707D7D;
+    --green:          #2CC395;
+    --green-vivid:    #00DF81;
+    --green-deep:     #03624C;
+    --green-mid:      #032221;
+    --btn-solid-bg:   #F1F7F6;
+    --btn-solid-text: #032221;
+    --blob-1:         rgba(3,98,76,0.28);
+    --blob-2:         rgba(44,195,149,0.12);
+    --grid-line:      rgba(44,195,149,0.04);
+    --nav-scrolled:   rgba(0,16,13,0.96);
+    --chat-user-bg:   rgba(3,98,76,0.4);
+    --chat-user-border: rgba(44,195,149,0.2);
+    --chat-ai-bg:     rgba(44,195,149,0.07);
+    --chat-ai-border: rgba(44,195,149,0.12);
+    --footer-glow:    rgba(44,195,149,0.15);
+    --marquee-edge:   #00100D;
+    --slider-track:   rgba(44,195,149,0.15);
+    --roi-track:      #032221;
+  }
+
+  [data-theme="light"] {
+    --bg-main:        #F4FAF8;
+    --bg-secondary:   rgba(209,240,230,0.5);
+    --bg-card:        rgba(255,255,255,0.75);
+    --bg-input:       rgba(3,98,76,0.05);
+    --border:         rgba(44,195,149,0.25);
+    --border-subtle:  rgba(3,98,76,0.1);
+    --text-primary:   #0A2420;
+    --text-muted:     #2E6657;
+    --text-dim:       #6B9A8E;
+    --green:          #03624C;
+    --green-vivid:    #059669;
+    --green-deep:     #03624C;
+    --green-mid:      #d1f0e6;
+    --btn-solid-bg:   #032221;
+    --btn-solid-text: #F1F7F6;
+    --blob-1:         rgba(44,195,149,0.18);
+    --blob-2:         rgba(3,98,76,0.10);
+    --grid-line:      rgba(3,98,76,0.06);
+    --nav-scrolled:   rgba(244,250,248,0.97);
+    --chat-user-bg:   rgba(3,98,76,0.12);
+    --chat-user-border: rgba(3,98,76,0.2);
+    --chat-ai-bg:     rgba(44,195,149,0.08);
+    --chat-ai-border: rgba(44,195,149,0.2);
+    --footer-glow:    rgba(44,195,149,0.08);
+    --marquee-edge:   #F4FAF8;
+    --slider-track:   rgba(3,98,76,0.15);
+    --roi-track:      #c5e8dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* =============================================
+     ANIMATIONS
+  ============================================= */
+  @keyframes fade-up {
+    from { opacity:0; transform:translateY(24px); filter:blur(6px); }
+    to   { opacity:1; transform:translateY(0);    filter:blur(0); }
+  }
+  @keyframes float {
+    0%,100% { transform:translateY(0); }
+    50%      { transform:translateY(-10px); }
+  }
+  @keyframes spin-slow { to { transform:rotate(360deg); } }
+  @keyframes spin-rev  { to { transform:rotate(-360deg); } }
+  @keyframes shimmer {
+    0%   { transform:translateX(-100%); }
+    100% { transform:translateX(200%); }
+  }
+  @keyframes marquee {
+    0%   { transform:translateX(0); }
+    100% { transform:translateX(-50%); }
+  }
+  @keyframes gradient-shift {
+    0%,100% { background-position:0% 50%; }
+    50%      { background-position:100% 50%; }
+  }
+  @keyframes theme-pop {
+    0%   { transform:scale(1); }
+    50%  { transform:scale(1.3) rotate(15deg); }
+    100% { transform:scale(1); }
+  }
+  @keyframes ping-slow {
+    0%        { transform:scale(1); opacity:0.8; }
+    75%,100%  { transform:scale(2); opacity:0; }
+  }
+
+  .animate-fade-up   { animation:fade-up 0.8s ease both; }
+  .animate-float     { animation:float 4s ease-in-out infinite; }
+  .animate-spin-slow { animation:spin-slow 6s linear infinite; }
+  .animate-spin-rev  { animation:spin-rev 9s linear infinite; }
+  .animate-marquee   { animation:marquee 30s linear infinite; }
+
+  .delay-1 { animation-delay:0.15s; }
+  .delay-2 { animation-delay:0.30s; }
+  .delay-3 { animation-delay:0.45s; }
+  .delay-4 { animation-delay:0.60s; }
+  .delay-5 { animation-delay:0.75s; }
+
+  /* =============================================
+     SCROLL REVEAL
+  ============================================= */
+  .reveal {
+    opacity:0;
+    transform:translateY(28px);
+    filter:blur(8px);
+    transition:opacity 0.85s ease, transform 0.85s ease, filter 0.85s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); filter:blur(0); }
+
+  /* =============================================
+     GLASS CARD
+  ============================================= */
+  .glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+
+  /* =============================================
+     NEON TEXT
+  ============================================= */
+  .text-neon {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-vivid) 50%, var(--green) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 4s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  /* =============================================
+     NAVBAR
+  ============================================= */
+  #navbar {
+    transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+  }
+  #navbar.scrolled {
+    background: var(--nav-scrolled) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom-color: var(--border) !important;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+  }
+
+  /* =============================================
+     MOBILE MENU
+  ============================================= */
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+  #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+  /* =============================================
+     THEME TOGGLE BUTTON
+  ============================================= */
+  #theme-toggle {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.35s ease;
+    border: none;
+    outline: none;
+    flex-shrink: 0;
+  }
+  [data-theme="dark"] #theme-toggle  { background: rgba(44,195,149,0.2); border:1px solid rgba(44,195,149,0.3); }
+  [data-theme="light"] #theme-toggle { background: rgba(3,98,76,0.12);   border:1px solid rgba(3,98,76,0.25); }
+
+  #theme-toggle .knob {
+    position: absolute;
+    top: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: left 0.35s cubic-bezier(0.34,1.56,0.64,1), background 0.35s ease;
+  }
+  [data-theme="dark"]  #theme-toggle .knob { left: 3px;  background: var(--green); }
+  [data-theme="light"] #theme-toggle .knob { left: 27px; background: var(--green-deep); }
+
+  .knob-pop { animation: theme-pop 0.4s ease; }
+
+  /* =============================================
+     BUTTONS
+  ============================================= */
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    background: var(--green-deep);
+    color: white;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px rgba(44,195,149,0.35);
+  }
+  .btn-primary .shimmer-layer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+    transform: translateX(-100%);
+  }
+  .btn-primary:hover .shimmer-layer { animation: shimmer 1.5s infinite; }
+
+  .btn-solid {
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-text);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-solid:hover {
+    transform: scale(1.04);
+  }
+
+  /* =============================================
+     FEATURE CARDS
+  ============================================= */
+  .feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px -15px rgba(44,195,149,0.18);
+  }
+
+  .step-card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .step-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 30px 60px -20px rgba(44,195,149,0.2);
+  }
+
+  /* =============================================
+     RANGE SLIDER
+  ============================================= */
+  input[type=range] { -webkit-appearance:none; appearance:none; background:transparent; width:100%; }
+  input[type=range]::-webkit-slider-runnable-track {
+    height:4px;
+    background: var(--slider-track);
+    border-radius:2px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance:none;
+    width:22px; height:22px;
+    border-radius:50%;
+    background: var(--green);
+    border: 3px solid var(--bg-main);
+    box-shadow: 0 0 12px rgba(44,195,149,0.5);
+    cursor:pointer;
+    margin-top:-9px;
+    transition: border-color 0.4s ease;
+  }
+  input[type=range]::-moz-range-track { height:4px; background:var(--slider-track); border-radius:2px; }
+  input[type=range]::-moz-range-thumb {
+    width:22px; height:22px;
+    border-radius:50%;
+    background:var(--green);
+    border:3px solid var(--bg-main);
+    box-shadow:0 0 12px rgba(44,195,149,0.5);
+    cursor:pointer;
+  }
+
+  /* =============================================
+     MARQUEE
+  ============================================= */
+  .marquee-track { display:flex; gap:4rem; white-space:nowrap; align-items:center; }
+
+  /* =============================================
+     GRID BG
+  ============================================= */
+  .hero-grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:40px 40px;
+    transition: background-image 0.4s ease;
+  }
+
+  /* =============================================
+     THEME TRANSITION - smooth all colored elements
+  ============================================= */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.35s;
+    transition-timing-function: ease;
+  }
+  /* But don't slow down transforms / animations */
+  .animate-float, .animate-spin-slow, .animate-spin-rev, .animate-marquee,
+  .animate-fade-up, .reveal, .feature-card, .step-card, .btn-primary, .btn-solid,
+  #theme-toggle, #theme-toggle .knob {
+    transition-property: all;
+  }
+
+  /* =============================================
+     SAFE AREA
+  ============================================= */
+  @supports (padding: max(0px)) {
+    .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  }
+
+  ::selection { background:#2CC395; color:#00100D; }
+</style>
+</head>
+
+<body>
+
+<!-- ===== BACKGROUND BLOBS ===== -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+  <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[min(800px,120vw)] h-[500px] rounded-full blur-[100px] opacity-60 transition-all duration-700"
+       style="background:var(--blob-1)"></div>
+  <div class="absolute bottom-0 right-0 w-[min(600px,100vw)] h-[400px] rounded-full blur-[90px] opacity-40 transition-all duration-700"
+       style="background:var(--blob-2)"></div>
+  <div class="hero-grid-bg absolute inset-0"
+       style="mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);
+              -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%);"></div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 glass" style="border-bottom:1px solid var(--border-subtle)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 shrink-0">
+      <div class="relative w-8 h-8 sm:w-9 sm:h-9">
+        <div class="absolute inset-0 rounded-full opacity-70 blur-[6px]"
+             style="background:linear-gradient(135deg,var(--green-deep),var(--green))"></div>
+        <div class="relative z-10 w-full h-full rounded-full flex items-center justify-center"
+             style="background:linear-gradient(135deg,var(--green-deep),var(--green))">
+          <iconify-icon icon="solar:health-bold" class="text-white text-lg sm:text-xl"></iconify-icon>
+        </div>
+      </div>
+      <span class="text-lg sm:text-xl font-semibold tracking-tight" style="color:var(--text-primary)">
+        Sano <span style="color:var(--green)">AI</span>
+      </span>
+    </a>
+
+    <!-- Desktop Links -->
+    <div class="hidden lg:flex items-center gap-8 text-sm font-medium" style="color:var(--text-muted)">
+      <a href="#about"    class="hover:opacity-100 transition-opacity" style="opacity:0.8">О проекте</a>
+      <a href="#solution" class="hover:opacity-100 transition-opacity" style="opacity:0.8">Решение</a>
+      <a href="#audience" class="hover:opacity-100 transition-opacity" style="opacity:0.8">Для кого</a>
+      <a href="#features" class="hover:opacity-100 transition-opacity" style="opacity:0.8">Возможности</a>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-2 sm:gap-3">
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" aria-label="Переключить тему">
+        <div class="knob">
+          <span id="theme-icon">🌙</span>
+        </div>
+      </button>
+
+      <!-- CTA -->
+      <button class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        <span class="shimmer-layer"></span>
+        <span class="relative z-10 flex items-center gap-1">Демо <iconify-icon icon="lucide:arrow-right"></iconify-icon></span>
+      </button>
+
+      <!-- Burger -->
+      <button id="burger" class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors"
+              style="color:var(--text-muted)" aria-label="Меню">
+        <span class="burger-line block w-5 h-0.5 rounded transition-all duration-300" style="background:var(--text-muted)"></span>
+        <span class="burger-line block w-5 h-0.5 rounded transition-all duration-300" style="background:var(--text-muted)"></span>
+        <span class="burger-line block w-5 h-0.5 rounded transition-all duration-300" style="background:var(--text-muted)"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden" style="border-top:1px solid var(--border-subtle); background:var(--bg-card)">
+    <div class="px-4 py-4 flex flex-col gap-1">
+      <a href="#about"    class="px-4 py-3 rounded-xl text-sm font-medium transition-colors" style="color:var(--text-muted)" onclick="closeMenu()">О проекте</a>
+      <a href="#solution" class="px-4 py-3 rounded-xl text-sm font-medium transition-colors" style="color:var(--text-muted)" onclick="closeMenu()">Решение</a>
+      <a href="#audience" class="px-4 py-3 rounded-xl text-sm font-medium transition-colors" style="color:var(--text-muted)" onclick="closeMenu()">Для кого</a>
+      <a href="#features" class="px-4 py-3 rounded-xl text-sm font-medium transition-colors" style="color:var(--text-muted)" onclick="closeMenu()">Возможности</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="relative z-10 min-h-screen flex flex-col items-center justify-center pt-24 sm:pt-32 pb-16 px-4 sm:px-6 text-center">
+
+  <!-- Badge -->
+  <div class="animate-fade-up delay-1 mb-5 sm:mb-6">
+    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase"
+          style="background:rgba(3,98,76,0.12); border:1px solid var(--border); color:var(--green)">
+      <span class="w-1.5 h-1.5 rounded-full animate-pulse inline-block" style="background:var(--green)"></span>
+      Медицинский AI Ассистент
+    </span>
+  </div>
+
+  <!-- Heading -->
+  <h1 class="animate-fade-up delay-2 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-5 sm:mb-6 max-w-4xl"
+      style="color:var(--text-primary)">
+    Медицина, понятная<br>
+    <span class="text-neon">каждому</span>
+  </h1>
+
+  <p class="animate-fade-up delay-3 text-base sm:text-lg md:text-xl leading-relaxed max-w-xl sm:max-w-2xl mb-8 sm:mb-10 px-2"
+     style="color:var(--text-muted)">
+    Sano AI помогает студентам учиться быстрее, а пациентам — понимать своё здоровье с помощью ИИ, доступного 24/7.
+  </p>
+
+  <!-- Buttons -->
+  <div class="animate-fade-up delay-4 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto px-4 sm:px-0">
+    <button class="btn-primary w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-full font-semibold flex items-center justify-center gap-2 text-sm sm:text-base">
+      <span class="shimmer-layer"></span>
+      <iconify-icon icon="solar:stethoscope-bold" width="20"></iconify-icon>
+      <span class="relative z-10">Попробовать демо</span>
+    </button>
+    <button class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-medium flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
+            style="border:1px solid var(--border); color:var(--text-muted); background:var(--bg-card)">
+      📩 Узнать больше
+    </button>
+  </div>
+
+  <!-- Stats -->
+  <div class="animate-fade-up delay-5 mt-14 sm:mt-20 grid grid-cols-3 gap-4 sm:gap-10 md:gap-16 w-full max-w-xs sm:max-w-md md:max-w-lg">
+    <div class="text-center">
+      <div class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1" style="color:var(--green)">24/7</div>
+      <div class="text-[10px] sm:text-xs uppercase tracking-widest" style="color:var(--text-dim)">Доступность</div>
+    </div>
+    <div class="text-center">
+      <div class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1" style="color:var(--green)">3+</div>
+      <div class="text-[10px] sm:text-xs uppercase tracking-widest" style="color:var(--text-dim)">Языка</div>
+    </div>
+    <div class="text-center">
+      <div class="text-2xl sm:text-3xl md:text-4xl font-bold mb-1" style="color:var(--green)">100%</div>
+      <div class="text-[10px] sm:text-xs uppercase tracking-widest" style="color:var(--text-dim)">Безопасно</div>
+    </div>
+  </div>
+
+  <!-- Orb -->
+  <div class="mt-16 sm:mt-20 animate-float animate-fade-up delay-5">
+    <div class="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto flex items-center justify-center">
+      <div class="absolute inset-0 rounded-full animate-spin-slow"
+           style="border:1px solid rgba(44,195,149,0.2); border-top-color:var(--green)"></div>
+      <div class="absolute inset-5 rounded-full animate-spin-rev"
+           style="border:1px solid rgba(44,195,149,0.15); border-bottom-color:var(--green-vivid)"></div>
+      <div class="absolute inset-10 rounded-full animate-spin-slow"
+           style="border:1px dashed rgba(44,195,149,0.1); animation-duration:14s"></div>
+      <div class="absolute inset-12 rounded-full blur-xl animate-pulse"
+           style="background:rgba(44,195,149,0.2)"></div>
+      <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center"
+           style="background:linear-gradient(135deg,var(--green-deep),var(--green)); box-shadow:0 0 40px rgba(44,195,149,0.5)">
+        <iconify-icon icon="solar:heart-pulse-bold" class="text-white text-4xl sm:text-5xl drop-shadow-lg"></iconify-icon>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<section class="relative z-10 border-y py-8 sm:py-10 overflow-hidden"
+         style="background:var(--bg-secondary); border-color:var(--border-subtle)">
+  <p class="text-center text-[10px] sm:text-xs font-semibold tracking-widest uppercase mb-5 sm:mb-6" style="color:var(--text-dim)">Потенциал и возможности</p>
+  <div class="relative flex overflow-hidden">
+    <div class="marquee-track animate-marquee opacity-80">
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--green)"><iconify-icon icon="solar:dna-linear"></iconify-icon> Анализ симптомов</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--text-muted)"><iconify-icon icon="solar:book-bookmark-linear"></iconify-icon> Обучение медицине</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--green)"><iconify-icon icon="solar:test-tube-linear"></iconify-icon> Расшифровка анализов</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--text-muted)"><iconify-icon icon="solar:smart-home-angle-linear"></iconify-icon> Искусственный интеллект</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--green)"><iconify-icon icon="solar:hospital-bold"></iconify-icon> Клинические случаи</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--text-muted)"><iconify-icon icon="solar:pill-linear"></iconify-icon> Фармакология</span>
+      <!-- dupe -->
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--green)"><iconify-icon icon="solar:dna-linear"></iconify-icon> Анализ симптомов</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--text-muted)"><iconify-icon icon="solar:book-bookmark-linear"></iconify-icon> Обучение медицине</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--green)"><iconify-icon icon="solar:test-tube-linear"></iconify-icon> Расшифровка анализов</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--text-muted)"><iconify-icon icon="solar:smart-home-angle-linear"></iconify-icon> Искусственный интеллект</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--green)"><iconify-icon icon="solar:hospital-bold"></iconify-icon> Клинические случаи</span>
+      <span class="text-base sm:text-lg font-semibold flex items-center gap-2" style="color:var(--text-muted)"><iconify-icon icon="solar:pill-linear"></iconify-icon> Фармакология</span>
+    </div>
+    <div class="absolute left-0 inset-y-0 w-16 sm:w-24 z-10"
+         style="background:linear-gradient(to right, var(--marquee-edge), transparent)"></div>
+    <div class="absolute right-0 inset-y-0 w-16 sm:w-24 z-10"
+         style="background:linear-gradient(to left, var(--marquee-edge), transparent)"></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="reveal relative z-10 py-20 sm:py-32 px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+    <!-- Text -->
+    <div class="space-y-5 sm:space-y-6 order-2 lg:order-1">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase"
+            style="background:rgba(3,98,76,0.1); border:1px solid var(--border); color:var(--green)">
+        <span class="w-1.5 h-1.5 rounded-full animate-pulse inline-block" style="background:var(--green)"></span>
+        Проблема
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight" style="color:var(--text-primary)">
+        Почему медицина<br><span style="color:var(--green)">остаётся сложной?</span>
+      </h2>
+      <p class="text-sm sm:text-base leading-relaxed" style="color:var(--text-muted)">
+        Медицина перегружена терминами. Студенты тонут в информации, а пациенты теряются в догадках. Наша ИИ-модель решает это через контекстное понимание медицинских данных.
+      </p>
+      <ul class="space-y-3 mt-4">
+        <li class="flex items-start gap-3 text-sm sm:text-base" style="color:var(--text-muted)">
+          <iconify-icon icon="solar:close-circle-bold" style="color:var(--green); margin-top:2px; flex-shrink:0" width="20"></iconify-icon>
+          <span><strong style="color:var(--text-primary)">Сложная терминология</strong> — пациенты не понимают диагнозы</span>
+        </li>
+        <li class="flex items-start gap-3 text-sm sm:text-base" style="color:var(--text-muted)">
+          <iconify-icon icon="solar:close-circle-bold" style="color:var(--green); margin-top:2px; flex-shrink:0" width="20"></iconify-icon>
+          <span><strong style="color:var(--text-primary)">Недостоверность в сети</strong> — форумы и WebMD дают ошибочные ответы</span>
+        </li>
+        <li class="flex items-start gap-3 text-sm sm:text-base" style="color:var(--text-muted)">
+          <iconify-icon icon="solar:close-circle-bold" style="color:var(--green); margin-top:2px; flex-shrink:0" width="20"></iconify-icon>
+          <span><strong style="color:var(--text-primary)">Опасное самолечение</strong> — без контекста советы вредят здоровью</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Chat card -->
+    <div class="order-1 lg:order-2 w-full max-w-sm sm:max-w-md mx-auto lg:max-w-none">
+      <div class="glass rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_8px_60px_-15px_rgba(44,195,149,0.15)]">
+        <!-- HUD header -->
+        <div class="px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-3"
+             style="border-bottom:1px solid var(--border-subtle)">
+          <div class="flex items-center gap-2 px-2.5 py-1 rounded-full"
+               style="background:rgba(3,98,76,0.15); border:1px solid var(--border)">
+            <span class="relative flex h-1.5 w-1.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:var(--green)"></span>
+              <span class="relative inline-flex rounded-full h-1.5 w-1.5" style="background:var(--green)"></span>
+            </span>
+            <span class="text-[10px] font-mono font-medium tracking-widest uppercase" style="color:var(--green)">Online | Ready</span>
+          </div>
+          <span class="text-[10px] font-mono tracking-wider" style="color:var(--text-dim)">SANO_CORE_V1</span>
+        </div>
+
+        <!-- Messages -->
+        <div class="p-4 sm:p-6 space-y-3 sm:space-y-4">
+          <!-- User -->
+          <div class="flex items-end gap-2 justify-end">
+            <div class="max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-sm text-xs sm:text-sm"
+                 style="background:var(--chat-user-bg); border:1px solid var(--chat-user-border); color:var(--text-primary)">
+              У меня болит голова и температура 37.5. Это опасно?
+            </div>
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0"
+                 style="background:var(--bg-secondary); border:1px solid var(--border)">
+              <iconify-icon icon="solar:user-bold" style="color:var(--green)" width="14"></iconify-icon>
+            </div>
+          </div>
+          <!-- AI -->
+          <div class="flex items-start gap-2">
+            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0"
+                 style="background:linear-gradient(135deg,var(--green-deep),var(--green))">
+              <iconify-icon icon="solar:heart-pulse-bold" class="text-white" width="14"></iconify-icon>
+            </div>
+            <div class="max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm text-xs sm:text-sm leading-relaxed"
+                 style="background:var(--chat-ai-bg); border:1px solid var(--chat-ai-border); color:var(--text-muted)">
+              Температура 37.5°C — субфебрильная, не критично. Вероятнее всего <strong style="color:var(--green)">ОРВИ или начало простуды</strong>. Пейте больше воды, отдыхайте. Если температура выше 38.5°C — обратитесь к врачу.
+            </div>
+          </div>
+          <!-- Typing -->
+          <div class="flex items-center gap-2 pl-9 sm:pl-10">
+            <div class="flex gap-1">
+              <span class="w-1.5 h-1.5 rounded-full animate-bounce" style="background:var(--green);animation-delay:0ms"></span>
+              <span class="w-1.5 h-1.5 rounded-full animate-bounce" style="background:var(--green);animation-delay:150ms"></span>
+              <span class="w-1.5 h-1.5 rounded-full animate-bounce" style="background:var(--green);animation-delay:300ms"></span>
+            </div>
+            <span class="text-[10px]" style="color:var(--text-dim)">Sano печатает...</span>
+          </div>
+          <!-- Input -->
+          <div class="mt-4 flex items-center gap-2 px-3 py-2 rounded-full"
+               style="background:var(--bg-input); border:1px solid var(--border-subtle)">
+            <input type="text" placeholder="Задайте вопрос..." class="flex-1 bg-transparent text-xs sm:text-sm outline-none min-w-0"
+                   style="color:var(--text-primary)">
+            <button class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 transition-transform hover:scale-110"
+                    style="background:linear-gradient(135deg,var(--green-deep),var(--green))">
+              <iconify-icon icon="lucide:arrow-up" class="text-white" width="14"></iconify-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION ===== -->
+<section id="solution" class="reveal relative z-10 py-20 sm:py-24 px-4 sm:px-6" style="background:var(--bg-secondary)">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12 sm:mb-16">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase mb-4"
+            style="background:rgba(3,98,76,0.1); border:1px solid var(--border); color:var(--green)">
+        Процесс
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight" style="color:var(--text-primary)">
+        Как это <span style="color:var(--green)">работает</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
+      <!-- Steps -->
+      <div class="step-card glass rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-[100px] font-black leading-none select-none opacity-[0.04]" style="color:var(--green)">1</div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center"
+               style="background:rgba(3,98,76,0.1); border:1px solid var(--border)">
+            <iconify-icon icon="solar:chat-square-code-linear" style="color:var(--green)" width="32"></iconify-icon>
+          </div>
+          <div class="text-xs uppercase tracking-widest mb-2 font-semibold" style="color:var(--green)">Шаг 1</div>
+          <h3 class="text-lg sm:text-xl font-semibold mb-3" style="color:var(--text-primary)">Ваш запрос</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--text-muted)">Опишите симптом или тему на естественном языке — никаких сложных терминов.</p>
+        </div>
+      </div>
+
+      <div class="step-card glass rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-[100px] font-black leading-none select-none opacity-[0.04]" style="color:var(--green)">2</div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center"
+               style="background:rgba(3,98,76,0.1); border:1px solid var(--border)">
+            <iconify-icon icon="solar:cpu-bolt-linear" style="color:var(--green)" width="32"></iconify-icon>
+          </div>
+          <div class="text-xs uppercase tracking-widest mb-2 font-semibold" style="color:var(--green)">Шаг 2</div>
+          <h3 class="text-lg sm:text-xl font-semibold mb-3" style="color:var(--text-primary)">Анализ ИИ</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--text-muted)">Модель анализирует контекст, сопоставляет с базой знаний и исключает опасные сценарии.</p>
+        </div>
+      </div>
+
+      <div class="step-card glass rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 text-[100px] font-black leading-none select-none opacity-[0.04]" style="color:var(--green)">3</div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center"
+               style="background:rgba(3,98,76,0.1); border:1px solid var(--border)">
+            <iconify-icon icon="solar:check-read-linear" style="color:var(--green)" width="32"></iconify-icon>
+          </div>
+          <div class="text-xs uppercase tracking-widest mb-2 font-semibold" style="color:var(--green)">Шаг 3</div>
+          <h3 class="text-lg sm:text-xl font-semibold mb-3" style="color:var(--text-primary)">Ответ</h3>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--text-muted)">Понятное объяснение без жаргона с рекомендацией обратиться к врачу в критических случаях.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUDIENCE ===== -->
+<section id="audience" class="reveal relative z-10 py-20 sm:py-32 px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-10 sm:mb-16">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight" style="color:var(--text-primary)">
+        Для <span style="color:var(--green)">кого</span>
+      </h2>
+      <p class="text-sm sm:text-base mt-4 max-w-lg mx-auto" style="color:var(--text-muted)">
+        Sano AI создан для широкого круга пользователей — от студентов до клиник
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div class="feature-card glass rounded-2xl p-6 sm:p-8 group">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 sm:mb-6 transition-transform group-hover:scale-110"
+             style="background:rgba(3,98,76,0.1); border:1px solid var(--border)">
+          <iconify-icon icon="solar:user-circle-bold" style="color:var(--green)" width="24"></iconify-icon>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold mb-3" style="color:var(--text-primary)">Пациенты</h3>
+        <p class="text-sm leading-relaxed" style="color:var(--text-muted)">Понимание симптомов и рекомендаций. Разбор анализов и диагнозов без медицинского образования.</p>
+        <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold" style="color:var(--green)">
+          Узнать больше <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+        </div>
+      </div>
+
+      <div class="feature-card glass rounded-2xl p-6 sm:p-8 group">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 sm:mb-6 transition-transform group-hover:scale-110"
+             style="background:rgba(3,98,76,0.1); border:1px solid var(--border)">
+          <iconify-icon icon="solar:diploma-bold" style="color:var(--green)" width="24"></iconify-icon>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold mb-3" style="color:var(--text-primary)">Студенты</h3>
+        <p class="text-sm leading-relaxed" style="color:var(--text-muted)">Объяснение тем, тесты, клинические случаи и персональная подготовка к экзаменам.</p>
+        <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold" style="color:var(--green)">
+          Узнать больше <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+        </div>
+      </div>
+
+      <div class="feature-card glass rounded-2xl p-6 sm:p-8 group sm:col-span-2 lg:col-span-1">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5 sm:mb-6 transition-transform group-hover:scale-110"
+             style="background:rgba(3,98,76,0.1); border:1px solid var(--border)">
+          <iconify-icon icon="solar:hospital-bold" style="color:var(--green)" width="24"></iconify-icon>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold mb-3" style="color:var(--text-primary)">Клиники</h3>
+        <p class="text-sm leading-relaxed" style="color:var(--text-muted)">Цифровой ассистент для первичного опроса пациентов и снижения нагрузки на медперсонал.</p>
+        <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold" style="color:var(--green)">
+          Узнать больше <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="reveal relative z-10 py-20 sm:py-24 px-4 sm:px-6" style="background:var(--bg-secondary)">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12 sm:mb-16">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase mb-4"
+            style="background:rgba(3,98,76,0.1); border:1px solid var(--border); color:var(--green)">
+        Возможности
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight" style="color:var(--text-primary)">
+        Всё что нужно <span style="color:var(--green)">в одном месте</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="glass rounded-xl sm:rounded-2xl p-4 sm:p-6 feature-card group">
+        <iconify-icon icon="solar:dna-linear" style="color:var(--green)" width="28" class="mb-3 sm:mb-4 block"></iconify-icon>
+        <h4 class="text-sm sm:text-base font-semibold mb-1.5" style="color:var(--text-primary)">Анализ симптомов</h4>
+        <p class="text-xs leading-relaxed hidden sm:block" style="color:var(--text-muted)">Умный разбор жалоб с учётом контекста</p>
+      </div>
+      <div class="glass rounded-xl sm:rounded-2xl p-4 sm:p-6 feature-card group">
+        <iconify-icon icon="solar:test-tube-linear" style="color:var(--green)" width="28" class="mb-3 sm:mb-4 block"></iconify-icon>
+        <h4 class="text-sm sm:text-base font-semibold mb-1.5" style="color:var(--text-primary)">Расшифровка анализов</h4>
+        <p class="text-xs leading-relaxed hidden sm:block" style="color:var(--text-muted)">Объясняем результаты лабораторий понятно</p>
+      </div>
+      <div class="glass rounded-xl sm:rounded-2xl p-4 sm:p-6 feature-card group">
+        <iconify-icon icon="solar:book-bookmark-linear" style="color:var(--green)" width="28" class="mb-3 sm:mb-4 block"></iconify-icon>
+        <h4 class="text-sm sm:text-base font-semibold mb-1.5" style="color:var(--text-primary)">Учебные материалы</h4>
+        <p class="text-xs leading-relaxed hidden sm:block" style="color:var(--text-muted)">Конспекты, тесты, клинические разборы</p>
+      </div>
+      <div class="glass rounded-xl sm:rounded-2xl p-4 sm:p-6 feature-card group">
+        <iconify-icon icon="solar:pill-linear" style="color:var(--green)" width="28" class="mb-3 sm:mb-4 block"></iconify-icon>
+        <h4 class="text-sm sm:text-base font-semibold mb-1.5" style="color:var(--text-primary)">Лекарства</h4>
+        <p class="text-xs leading-relaxed hidden sm:block" style="color:var(--text-muted)">Инструкции к препаратам без медицинского языка</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROI CALCULATOR ===== -->
+<section class="reveal relative z-10 py-20 sm:py-24 px-4 sm:px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 shadow-xl">
+      <h3 class="text-xl sm:text-2xl font-bold mb-8 text-center sm:text-left" style="color:var(--text-primary)">Влияние в цифрах</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12">
+        <div class="space-y-7 sm:space-y-8">
+          <div>
+            <div class="flex justify-between mb-3">
+              <label class="text-xs sm:text-sm" style="color:var(--text-muted)">Студентов в день</label>
+              <span class="font-mono font-bold text-sm sm:text-base" style="color:var(--green)" id="val-students">500</span>
+            </div>
+            <input type="range" min="10" max="5000" value="500" id="input-students" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between mb-3">
+              <label class="text-xs sm:text-sm" style="color:var(--text-muted)">Запросов на человека</label>
+              <span class="font-mono font-bold text-sm sm:text-base" style="color:var(--green)" id="val-queries">5</span>
+            </div>
+            <input type="range" min="1" max="30" value="5" id="input-queries" class="w-full">
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center rounded-xl sm:rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden"
+             style="background:var(--bg-input); border:1px solid var(--border)">
+          <span class="text-xs uppercase tracking-widest mb-2 sm:mb-3" style="color:var(--text-dim)">Помощей в год</span>
+          <div class="text-4xl sm:text-5xl md:text-6xl font-black font-mono tracking-tighter text-neon" id="roi-result">912 500</div>
+          <span class="text-xs sm:text-sm mt-2" style="color:var(--text-dim)">медицинских ответов</span>
+          <div class="mt-5 w-full h-1.5 rounded-full overflow-hidden" style="background:var(--roi-track)">
+            <div class="h-full rounded-full transition-all duration-500" id="roi-bar"
+                 style="width:10%; background:var(--green); box-shadow:0 0 10px rgba(44,195,149,0.4)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<section class="reveal relative z-10 py-16 sm:py-20 px-4 sm:px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="glass rounded-2xl sm:rounded-3xl p-6 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center">
+      <div class="space-y-2">
+        <iconify-icon icon="solar:shield-check-bold" style="color:var(--green)" width="32" class="mx-auto mb-2 block"></iconify-icon>
+        <h4 class="text-base sm:text-lg font-semibold" style="color:var(--text-primary)">Безопасность данных</h4>
+        <p class="text-xs sm:text-sm" style="color:var(--text-muted)">Ваши данные не хранятся и не передаются третьим лицам</p>
+      </div>
+      <div class="space-y-2">
+        <iconify-icon icon="solar:stethoscope-bold" style="color:var(--green)" width="32" class="mx-auto mb-2 block"></iconify-icon>
+        <h4 class="text-base sm:text-lg font-semibold" style="color:var(--text-primary)">Медицинская точность</h4>
+        <p class="text-xs sm:text-sm" style="color:var(--text-muted)">Модель обучена на актуальных клинических руководствах</p>
+      </div>
+      <div class="space-y-2">
+        <iconify-icon icon="solar:global-linear" style="color:var(--green)" width="32" class="mx-auto mb-2 block"></iconify-icon>
+        <h4 class="text-base sm:text-lg font-semibold" style="color:var(--text-primary)">3+ языка</h4>
+        <p class="text-xs sm:text-sm" style="color:var(--text-muted)">Русский, казахский и английский языки интерфейса</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER CTA ===== -->
+<footer class="relative z-10 pt-24 sm:pt-32 pb-10 sm:pb-12 safe-bottom overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top, var(--footer-glow), transparent)"></div>
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[min(900px,150vw)] h-[200px] rounded-full blur-[80px] opacity-20 pointer-events-none"
+       style="background:var(--green)"></div>
+
+  <div class="max-w-4xl mx-auto text-center relative z-10 px-4 sm:px-6">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase mb-5"
+          style="background:rgba(3,98,76,0.1); border:1px solid var(--border); color:var(--green)">
+      <span class="w-1.5 h-1.5 rounded-full animate-pulse inline-block" style="background:var(--green)"></span>
+      Раннего доступа
+    </span>
+    <h2 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tighter mb-4" style="color:var(--text-primary)">
+      Готовы сделать<br><span style="color:var(--green)">медицину доступной?</span>
+    </h2>
+    <p class="text-sm sm:text-base mb-8 max-w-md mx-auto" style="color:var(--text-muted)">
+      Присоединяйтесь к первым пользователям Sano AI и получите бесплатный доступ на 3 месяца
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-4">
+      <input type="email" placeholder="your@email.com"
+             class="flex-1 px-5 py-3.5 rounded-full text-sm outline-none transition-all"
+             style="background:var(--bg-card); border:1px solid var(--border); color:var(--text-primary)">
+      <button class="btn-solid px-6 py-3.5 rounded-full font-semibold text-sm whitespace-nowrap hover:scale-105 transition-transform">
+        Запустить →
+      </button>
+    </div>
+    <p class="text-xs" style="color:var(--text-dim)">Без спама. Отписка в один клик.</p>
+
+    <div class="mt-16 sm:mt-24 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"
+         style="border-top:1px solid var(--border); color:var(--text-dim)">
+      <div class="flex items-center gap-2">
+        <div class="w-5 h-5 rounded-full flex items-center justify-center"
+             style="background:linear-gradient(135deg,var(--green-deep),var(--green))">
+          <iconify-icon icon="solar:health-bold" class="text-white" width="12"></iconify-icon>
+        </div>
+        <span>Sano AI © 2026. Все права защищены. Разработал - Завилохин Д.А.</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="#" class="transition-colors hover:opacity-100" style="opacity:0.7">Конфиденциальность</a>
+        <a href="#" class="transition-colors hover:opacity-100" style="opacity:0.7">Контакты</a>
+        <a href="#" class="transition-colors hover:opacity-100" style="opacity:0.7">О нас</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== THEME TOGGLE =====
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem('sano-theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+  themeIcon.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    themeIcon.textContent = next === 'dark' ? '🌙' : '☀️';
+    localStorage.setItem('sano-theme', next);
+
+    // Pop animation on knob
+    const knob = themeToggle.querySelector('.knob');
+    knob.classList.remove('knob-pop');
+    void knob.offsetWidth;
+    knob.classList.add('knob-pop');
+  });
+
+  // ===== SCROLL REVEAL =====
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // ===== NAVBAR SCROLL =====
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // ===== BURGER =====
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+
+  function closeMenu() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    burger.querySelectorAll('.burger-line').forEach(l => {
+      l.style.transform = '';
+      l.style.opacity = '';
+    });
+  }
+
+  burger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    const lines = burger.querySelectorAll('.burger-line');
+    if (menuOpen) {
+      lines[0].style.transform = 'translateY(8px) rotate(45deg)';
+      lines[1].style.opacity = '0';
+      lines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+    } else {
+      lines.forEach(l => { l.style.transform = ''; l.style.opacity = ''; });
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (menuOpen && !burger.contains(e.target) && !mobileMenu.contains(e.target)) closeMenu();
+  });
+
+  // ===== ROI CALCULATOR =====
+  const inputStudents = document.getElementById('input-students');
+  const inputQueries  = document.getElementById('input-queries');
+
+  function updateROI() {
+    const s = parseInt(inputStudents.value);
+    const q = parseInt(inputQueries.value);
+    document.getElementById('val-students').textContent = s.toLocaleString('ru');
+    document.getElementById('val-queries').textContent  = q;
+    document.getElementById('roi-result').textContent   = (s * q * 365).toLocaleString('ru');
+    document.getElementById('roi-bar').style.width      = Math.min(100, (s / 5000) * 100) + '%';
+  }
+
+  inputStudents.addEventListener('input', updateROI);
+  inputQueries.addEventListener('input', updateROI);
+  updateROI();
+
+  // ===== SMOOTH ANCHOR SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        closeMenu();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
